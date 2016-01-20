@@ -60,7 +60,7 @@ Returns the cache file URL of a facet based on its *id*.
 
 <a name="downloadCacheables" href="#downloadCacheables">#</a> Facettage.**downloadCacheables**()
 
-Download serialized data of cacheable facets and clears the others. Cacheable facets are those that are not already cached, are not set to ```uncacheable: true``` and are currently ready.
+Downloadq serialized data of cacheable facets and clears the others. Cacheable facets are those that are not already cached, are not set to ```uncacheable: true``` and are currently ready.
 
 Use this function to download all facet that deserve to be cached, put the files in ```data/cache/``` and set those facets to ```cached: true``` to cache them.
 
@@ -70,19 +70,39 @@ Use this function to download all facet that deserve to be cached, put the files
 
 <a name="retrieveData" href="#retrieveData">#</a> facet.**retrieveData**(*callback*)
 
+Executes *callback* on facet's data whatever its situation in its "lifecycle":
+
+1. If the data is ready (in RAM), uses ```callData()``` to execute *callback* on it.
+2. Else, if the data is ```cached```, uses ```loadData()``` to execute *callback*.
+3. Else, if the data has a ```compute()``` method and its dependencies are ready, executes the *callback* on the result of computations.
+4. Else, if the data has a ```compute()``` method but its dependencies are NOT ready, calls ```retrieveData()``` on them first, then executes *callback*.
+5. Else it fails, because it cannot be obtained by any means.
+
 ## Obtain data from RAM
 
 <a name="isReady" href="#isReady">#</a> facet.**isReady**()
 
+The facet is ready if its data is currently available, because it was previously set, downloaded from cache or computed.
+
 <a name="getData" href="#getData">#</a> facet.**getData**()
 
+Returns the data, assuming it is ready.
+
 <a name="callData" href="#callData">#</a> facet.**callData**(*callback*)
+
+Executes *callback* on the data, assuming it is ready.
 
 ## Obtain data from cache
 
 <a name="isCached" href="#isCached">#</a> facet.**isCached**()
 
+The facet is cached if it is notified so (```options.cache: true```). It does not check if the cached file is actually present.
+
 <a name="loadData" href="#loadData">#</a> facet.**loadData**(*callback*, *options*)
+
+Loads the cached file, assuming it is available, unserializes it using ```options.type``` and eventually ```options.unserialize()```, then executes *callback* on resulting data.
+
+Note: The cached file must have the facet's *id* for name and be stored in ```data/cache/```. Use facet.**download**() or Facettage.**downloadCacheables**() to get it.
 
 ## Obtain data from computation
 
