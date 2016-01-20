@@ -1,7 +1,3 @@
-Facettage API
-
-// TODO: write what methods do
-
 * Facettage.getFacetList()
 * Facettage.requireFacet()
 * Facettage.getFacet()
