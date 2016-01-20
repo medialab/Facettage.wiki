@@ -2,9 +2,7 @@
 
 <a name="newFacet" href="#newFacet">#</a> Facettage.**newFacet**(*id*, *options*)
 
-Creates a facet and stores it in the *Facettage* object where it can be retrieved by its *id*.
-
-Available *options*:
+Creates a facet and stores it in the *Facettage* object where it can be retrieved by its *id*. The object *options* has various avaliable settings:
 * options.**data**: sets data to a js/json object so that it can be <a href="#obtain-data-from-ram">obtained from RAM</a>
 * options.**cached**: set to ```true``` so that data can be <a href="#obtain-data-from-cache">obtained from cache</a>. It requires to have the file in ```data/cache/``` (see how to obtain the right file in <a href="http://medialab.github.io/Facettage/examples/05.html">examples</a>).
 * options.**dependencies**: you have to set it to an Array of facet ids (strings) when these facets are used in ```compute()``` method.
@@ -38,21 +36,33 @@ var facet = Facettage.newFacet('jedi', {
 });
 ```
 
-<a name="deleteFacet" href="#deleteFacet">#</a> Facettage.**deleteFacet**()
+<a name="deleteFacet" href="#deleteFacet">#</a> Facettage.**deleteFacet**(*id*)
 
-<a name="getFacet" href="#getFacet">#</a> Facettage.**getFacet**()
+Deletes the facet from *Facettage*'s memory based on its *id*.
 
-<a name="requireFacet" href="#requireFacet">#</a> Facettage.**requireFacet**()
+<a name="getFacet" href="#getFacet">#</a> Facettage.**getFacet**(*id*)
+
+Returns the facet based on its *id*.
+
+<a name="requireFacet" href="#requireFacet">#</a> Facettage.**requireFacet**(*id*, *options*)
+
+If the facet is known based on its *id*, returns it. If the facet is unknown, creates it with specified *options* and returns it.
 
 <a name="getFacetList" href="#getFacetList">#</a> Facettage.**getFacetList**()
 
+Returns an Array containing all known facets.
+
 ## Other *Facettage* methods
 
-<a name="getFacetCacheURL" href="#getFacetCacheURL">#</a> Facettage.**getFacetCacheURL**()
+<a name="getFacetCacheURL" href="#getFacetCacheURL">#</a> Facettage.**getFacetCacheURL**(*id*)
 
-<a name="getFacetCacheName" href="#getFacetCacheName">#</a> Facettage.**getFacetCacheName**()
+Returns the cache file URL of a facet based on its *id*.
 
 <a name="downloadCacheables" href="#downloadCacheables">#</a> Facettage.**downloadCacheables**()
+
+Download serialized data of cacheable facets and clears the others. Cacheable facets are those that are not already cached, are not set to ```uncacheable: true``` and are currently ready.
+
+Use this function to download all facet that deserve to be cached, put the files in ```data/cache/``` and set those facets to ```cached: true``` to cache them.
 
 # Methods of facets
 
