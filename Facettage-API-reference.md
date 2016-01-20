@@ -108,19 +108,32 @@ Note: The cached file must have the facet's *id* for name and be stored in ```da
 
 <a name="areDependenciesReady" href="#areDependenciesReady">#</a> facet.**areDependenciesReady**()
 
+Uses ```isReady()``` on facets listed as dependencies. Returns true if all dependencies are ready.
+
 <a name="computeData" href="#computeData">#</a> facet.**computeData**(*callback*, *options*)
 
+Executes the facet's ```compute()``` method, assuming it exists and dependencies are ready, then executes *callback* on resulting data. Specify ```options.withDependencies: true``` to execute ```retrieveData()``` on dependencies first.
+
 <a name="getDependencies" href="#getDependencies">#</a> facet.**getDependencies**()
+
+Returns the list of dependencies' ids (not the objects).
 
 ## Data cache management
 
 <a name="isUncacheable" href="#isUncacheable">#</a> facet.**isUncacheable**()
 
+Tests for the ```uncacheable``` option.
+
 <a name="download" href="#download">#</a> facet.**download**()
+
+Assuming the facet is ready, serializes data using the eventual ```options.serialize()``` method and the ```options.type``` serialization, then downloads the file. You can then put the file in ```data/cache/``` and set the facet to ```cached: true```.
 
 ## Clear facet
 
 <a name="clear" href="#clear">#</a> facet.**clear**()
 
+Deletes the facet's data.
+
 <a name="clearDependencies" href="#clearDependencies">#</a> facet.**clearDependencies**()
 
+Delete the facet's dependencies' data.
